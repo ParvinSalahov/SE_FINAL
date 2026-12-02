@@ -6,7 +6,7 @@ sys.path.insert(0, BASE_DIR)
 
 from flask import Flask, render_template
 from markupsafe import escape
-
+from flask import jsonify
 import db
 from auth import auth_bp, current_player
 from quiz import quiz_bp
@@ -39,6 +39,9 @@ def home():
 def greet(name):
     return f"Hello, {escape(name)}!"
 
+@app.get("/health")
+def health():
+    return jsonify(status="ok")
 
 @app.errorhandler(404)
 def page_not_found(error):
