@@ -18,3 +18,32 @@ pytest -v     # one line per test
 `pytest.ini` points pytest at the `tests/` folder, so no path is needed.
 
 The tests never touch a real database: every test uses a temporary SQLite file that is created and seeded automatically, so running them leaves no `quiz.db` behind.
+
+## Docker troubleshooting
+
+Build and run (from the repository root):
+
+```bash
+docker build -t quizhub:latest .
+docker run --rm -p 5000:5000 quizhub:latest     # then open http://localhost:5000
+```
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `Bind for :::5000 failed: port is already allocated` | Port 5000 on your computer is already in use (another container or a local `python -m src.app`) | Stop the other one, or map another host port: `docker run --rm -p 5001:5000 quizhub:latest` and open `http://localhost:5001` |
+| The page shows old code after you changed a file | The image was not rebuilt: a running container never sees new code | Stop the container, run `docker build -t quizhub:latest .` again, then `docker run` again |
+| The container exits right after starting | An error while starting the app, usually an import error or a file missing from `src/` | `docker ps -a` to find the container id, then `docker logs <id>` and read the last lines |
+| The site is reachable inside Docker but not from the browser | `-p` is missing: `EXPOSE 5000` only documents the port | Start with `-p 5000:5000` |
+| Old players or scores show up in a fresh container | A local `src/quiz.db` was copied into the image | Delete `src/quiz.db` (or add it to `.dockerignore`) and rebuild |
+
+Useful commands:
+
+```bash
+docker ps                 # running containers, with their ids and ports
+docker ps -a              # also stopped containers
+docker logs <id>          # output of a container (use -f to follow it)
+docker stop <id>          # stop a container
+docker image ls           # images on your computer
+```
+
+Containers start with an empty database that is filled from `src/data/*.json`, so data created inside a container is lost when it is removed.
