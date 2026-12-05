@@ -2,6 +2,18 @@
 
 A quiz platform built with Flask and SQLite.
 
+## Live site
+
+https://quizzard-mep.onrender.com
+
+The site runs on Render's free plan. After 15 minutes without traffic the service spins down, so the first request after an idle period can take about a minute while it wakes up. Players, attempts and scores are stored in a local SQLite file that is lost when the service restarts or redeploys; the quiz questions come back automatically from the JSON files in `src/data/`.
+
+To check the live site from the repository root:
+
+```bash
+BASE_URL=https://quizzard-mep.onrender.com ./scripts/smoke_test.sh
+```
+
 ## Run the tests
 
 Run these commands from the repository root (the folder that contains `src/` and `tests/`).
@@ -47,3 +59,5 @@ docker image ls           # images on your computer
 ```
 
 Containers start with an empty database that is filled from `src/data/*.json`, so data created inside a container is lost when it is removed.
+
+
