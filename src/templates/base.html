@@ -40,5 +40,9 @@
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="site-footer">
+    <p>QuizHub - build {{ build_version|default('dev') }}</p>
+  </footer>
 </body>
 </html>
