@@ -6,7 +6,7 @@ A quiz platform built with Flask and SQLite.
 
 https://quizzard-mep.onrender.com
 
-The site runs on Render's free plan. After 15 minutes without traffic the service spins down, so the first request after an idle period can take about a minute while it wakes up. Players, attempts and scores are stored in a local SQLite file that is lost when the service restarts or redeploys; the quiz questions come back automatically from the JSON files in `src/data/`.
+QuizHub is hosted on Render. See [Deployment](#deployment) for its configuration and free-plan limitations.
 
 To check the live site from the repository root:
 
@@ -38,7 +38,8 @@ The tests never touch a real database: every test uses a temporary SQLite file t
 | `PORT` | `5000` | Port the application listens on. Platforms such as Render may set this automatically. |
 | `SECRET_KEY` | `dev-only-change-me` | Flask session signing key. Set a strong, private value in production. |
 | `QUIZ_DB_PATH` | `src/quiz.db` locally; `/app/quiz.db` in Docker | SQLite database file path. Set this to a mounted volume path to persist attempts. |
-| `GIT_SHA` | `unknown` | Image build revision; supported after the version-endpoint Docker change is merged. |
+| `GIT_SHA` | `unknown` | Revision embedded in the Docker image at build time; used by `/version` if Render's commit variable is unavailable. |
+| `RENDER_GIT_COMMIT` | Set by Render when available | Runtime commit revision; `/version` uses this before `GIT_SHA`. |
 
 For example, set the session key when starting the container:
 
@@ -100,3 +101,14 @@ docker run --rm -p 5000:5000 -v quizdata:/data -e QUIZ_DB_PATH=/data/quiz.db qui
 ```
 
 Finish a quiz, stop the container with `Ctrl+C`, and run the same command again. **Observed:** the leaderboard/history attempt remained after restart with the named volume. Starting without `-v quizdata:/data` and completing a quiz showed the score on the leaderboard; after stopping and running without a volume again, the leaderboard showed “No scores yet.” Quiz topics and questions are reseeded from JSON in both cases.
+
+
+## Deployment
+
+QuizHub runs on Render as a Docker web service connected to the `main` branch. Auto-Deploy should be enabled so merges to `main` deploy automatically. Render provides the `PORT` value, which the app uses to listen for requests. Set `SECRET_KEY` in the Render service's environment settings; never commit its value to the repository.
+
+### Free-plan limitations
+
+Render's free service may spin down after 15 minutes without traffic. The first request after it has been idle can take about a minute while the service starts.
+
+The service uses a local SQLite database on an ephemeral filesystem. Player records, quiz attempts, and scores are lost when the service restarts, redeploys, or spins down. Quiz topics and questions are seeded again from the JSON files in `src/data/`, but player history and leaderboard scores do not return. Persistent user data would require a persistent disk or managed database.
