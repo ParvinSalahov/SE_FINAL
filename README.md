@@ -54,6 +54,8 @@ docker run --rm -e SECRET_KEY=replace-with-a-random-secret -p 5000:5000 quizhub:
 - Each image is tagged `latest` and with the full commit SHA.
 - Pull the latest published image with `docker pull ghcr.io/parvinsalahov/se_final:latest`.
 
+Pipeline: `commit → PR → CI (pytest) → merge → CD (GHCR image) → Render → live site`
+
 Package page: https://github.com/ParvinSalahov/SE_FINAL/pkgs/container/se_final
 
 Run the published image without building it yourself (the package is public, so no `docker login` is needed):
