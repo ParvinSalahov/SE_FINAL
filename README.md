@@ -46,6 +46,13 @@ For example, set the session key when starting the container:
 docker run --rm -e SECRET_KEY=replace-with-a-random-secret -p 5000:5000 quizhub:latest
 ```
 
+## Delivery
+
+- Merge a pull request into `main` to start the delivery workflow.
+- GitHub Actions builds the Docker image and publishes it to GitHub Container Registry (GHCR).
+- Each image is tagged `latest` and with the full commit SHA.
+- Pull the latest published image with `docker pull ghcr.io/parvinsalahov/se_final:latest`.
+
 ## Docker troubleshooting
 
 Build and run (from the repository root):
