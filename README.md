@@ -31,6 +31,21 @@ pytest -v     # one line per test
 
 The tests never touch a real database: every test uses a temporary SQLite file that is created and seeded automatically, so running them leaves no `quiz.db` behind.
 
+## Docker configuration
+
+| Variable | Default | Description |
+|---|---|---|
+| `PORT` | `5000` | Port the application listens on. Platforms such as Render may set this automatically. |
+| `SECRET_KEY` | `dev-only-change-me` | Flask session signing key. Set a strong, private value in production. |
+| `QUIZ_DB_PATH` | `src/quiz.db` locally; `/app/quiz.db` in Docker | SQLite database file path. Set this to a mounted volume path to persist attempts. |
+| `GIT_SHA` | `unknown` | Image build revision; supported after the version-endpoint Docker change is merged. |
+
+For example, set the session key when starting the container:
+
+```bash
+docker run --rm -e SECRET_KEY=replace-with-a-random-secret -p 5000:5000 quizhub:latest
+```
+
 ## Docker troubleshooting
 
 Build and run (from the repository root):
@@ -59,5 +74,4 @@ docker image ls           # images on your computer
 ```
 
 Containers start with an empty database that is filled from `src/data/*.json`, so data created inside a container is lost when it is removed.
-
 
