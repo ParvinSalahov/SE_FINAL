@@ -1,3 +1,4 @@
+import logging
 import os
 import sys
 
@@ -14,6 +15,7 @@ from results import results_bp
 
 
 app = Flask(__name__)
+app.logger.setLevel(logging.INFO)
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY",
     "dev-only-change-me",
