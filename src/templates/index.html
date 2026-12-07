@@ -34,6 +34,11 @@
 </section>
 {% endif %}
 
+{% if stats %}
+<p class="eyebrow">{{ stats.topics }} topics - {{ stats.questions }} questions - {{ stats.attempts }} attempts</p>
+<p class="lead">Explore, learn, and track your progress with every quiz.</p>
+{% endif %}
+
 <ol class="steps" aria-label="How it works">
   <li class="step">
     <span class="step-num" aria-hidden="true">1</span>
