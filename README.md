@@ -61,7 +61,7 @@ docker run --rm -p 5000:5000 quizhub:latest     # then open http://localhost:500
 | The page shows old code after you changed a file | The image was not rebuilt: a running container never sees new code | Stop the container, run `docker build -t quizhub:latest .` again, then `docker run` again |
 | The container exits right after starting | An error while starting the app, usually an import error or a file missing from `src/` | `docker ps -a` to find the container id, then `docker logs <id>` and read the last lines |
 | The site is reachable inside Docker but not from the browser | `-p` is missing: `EXPOSE 5000` only documents the port | Start with `-p 5000:5000` |
-| Old players or scores show up in a fresh container | A local `src/quiz.db` was copied into the image | Delete `src/quiz.db` (or add it to `.dockerignore`) and rebuild |
+| Old players or scores show up in a fresh container | A local database was copied into the image | Ensure `.dockerignore` excludes `*.db` and `**/*.db`, then rebuild |
 
 Useful commands:
 
@@ -73,5 +73,14 @@ docker stop <id>          # stop a container
 docker image ls           # images on your computer
 ```
 
-Containers start with an empty database that is filled from `src/data/*.json`, so data created inside a container is lost when it is removed.
+### Data persistence demo
 
+The database is created on first request and seeded with quiz content from `src/data/*.json`. Without a volume, player and attempt data is stored in the container's writable layer, so it is lost when that container is removed. With a named volume, the database survives container removal and recreation.
+
+To try the volume-backed setup:
+
+```bash
+docker run --rm -p 5000:5000 -v quizdata:/data -e QUIZ_DB_PATH=/data/quiz.db quizhub:latest
+```
+
+Finish a quiz, stop the container with `Ctrl+C`, and run the same command again. **Observed:** the leaderboard/history attempt remained after restart with the named volume. Starting without `-v quizdata:/data` and completing a quiz showed the score on the leaderboard; after stopping and running without a volume again, the leaderboard showed “No scores yet.” Quiz topics and questions are reseeded from JSON in both cases.
