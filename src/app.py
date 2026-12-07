@@ -4,7 +4,7 @@ import sys
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE_DIR)
 
-from flask import Flask, render_template
+from flask import Flask, jsonify, render_template
 from markupsafe import escape
 from flask import jsonify
 import db
@@ -29,6 +29,23 @@ app.register_blueprint(auth_bp)
 app.register_blueprint(quiz_bp)
 app.register_blueprint(results_bp)
 
+def get_build_version():
+    revision = (
+        os.environ.get("RENDER_GIT_COMMIT")
+        or os.environ.get("GIT_SHA")
+        or "unknown"
+    )
+    return revision[:7]
+
+
+@app.get("/version")
+def version():
+    return jsonify(app="QuizHub", version=get_build_version())
+
+
+@app.context_processor
+def inject_build_version():
+    return {"build_version": get_build_version()}
 
 @app.get("/")
 def home():
