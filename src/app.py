@@ -49,7 +49,17 @@ def inject_build_version():
 
 @app.get("/")
 def home():
-    return render_template("index.html", player=current_player())
+    conn = db.get_db()
+    stats = {
+        "topics": conn.execute("SELECT COUNT(*) FROM topic").fetchone()[0],
+        "questions": conn.execute("SELECT COUNT(*) FROM question").fetchone()[0],
+        "attempts": conn.execute("SELECT COUNT(*) FROM attempt").fetchone()[0],
+    }
+    return render_template(
+        "index.html",
+        player=current_player(),
+        stats=stats,
+    )
 
 
 @app.get("/greet/<name>")
