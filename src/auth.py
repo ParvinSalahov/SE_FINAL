@@ -1,7 +1,7 @@
 import re
 from functools import wraps
 
-from flask import Blueprint, flash, redirect, session, url_for
+from flask import Blueprint, current_app, flash, redirect, session, url_for
 
 from db import get_db
 
@@ -38,6 +38,7 @@ def enter():
     nickname = (request_value("nickname") or "").strip()
 
     if not NICKNAME_PATTERN.fullmatch(nickname):
+        current_app.logger.warning("player_entry_rejected nickname=%r", nickname)
         flash("Use 2–20 letters, digits, or underscores.", "error")
         return redirect(url_for("home"))
 
@@ -58,6 +59,7 @@ def enter():
         player_id = player["id"]
 
     session["player_id"] = player_id
+    current_app.logger.info("player_entered nickname=%s", nickname)
     return redirect(url_for("quiz.topics"))
 
 

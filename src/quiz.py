@@ -1,6 +1,14 @@
 import re
 
-from flask import Blueprint, abort, redirect, render_template, request, url_for
+from flask import (
+    Blueprint,
+    abort,
+    current_app,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
 
 from auth import current_player, login_required
 from db import get_db
@@ -71,7 +79,7 @@ def take(slug):
 def submit(slug):
     conn = get_db()
     topic = conn.execute(
-        "SELECT id FROM topic WHERE slug = ?",
+        "SELECT id, slug FROM topic WHERE slug = ?",
         (slug,),
     ).fetchone()
     if topic is None:
@@ -140,6 +148,13 @@ def submit(slug):
             ),
         )
     conn.commit()
+    current_app.logger.info(
+        "quiz_submitted nickname=%s topic=%s score=%s/%s",
+        current_player()["nickname"],
+        topic["slug"],
+        score,
+        total,
+    )
     return redirect(url_for("quiz.result", attempt_id=attempt_id))
 
 
