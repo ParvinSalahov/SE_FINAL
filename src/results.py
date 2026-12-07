@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template
 
+from auth import current_player, login_required
 from db import get_db
 
 
@@ -23,3 +24,23 @@ def leaderboard():
         """
     ).fetchall()
     return render_template("leaderboard.html", rows=rows)
+
+
+@results_bp.get("/history")
+@login_required
+def history():
+    rows = get_db().execute(
+        """
+        SELECT attempt.id,
+               attempt.score,
+               attempt.total,
+               attempt.taken_at,
+               topic.title AS topic
+        FROM attempt
+        JOIN topic ON topic.id = attempt.topic_id
+        WHERE attempt.player_id = ?
+        ORDER BY attempt.taken_at DESC, attempt.id DESC
+        """,
+        (current_player()["id"],),
+    ).fetchall()
+    return render_template("history.html", rows=rows)
