@@ -19,11 +19,13 @@
         <li>
           <a href="{{ url_for('quiz.topics') }}"{% if endpoint == 'quiz.topics' %} aria-current="page"{% endif %}>Topics</a>
         </li>
-        {# TODO(PW#4): switch these two links to url_for('results.leaderboard') and
-           url_for('results.history') once the results routes exist (url_for would fail before). #}
-        <li><a href="/leaderboard">Leaderboard</a></li>
+        <li>
+          <a href="{{ url_for('results.leaderboard') }}"{% if endpoint == 'results.leaderboard' %} aria-current="page"{% endif %}>Leaderboard</a>
+        </li>
         {% if session.get('player_id') %}
-        <li><a href="/history">History</a></li>
+        <li>
+          <a href="{{ url_for('results.history') }}"{% if endpoint == 'results.history' %} aria-current="page"{% endif %}>History</a>
+        </li>
         <li>
           <form method="post" action="{{ url_for('auth.leave') }}">
             <button class="nav-btn" type="submit">Leave</button>

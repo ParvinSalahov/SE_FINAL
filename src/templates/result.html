@@ -17,7 +17,7 @@
     </p>
     <div class="result-actions">
       <a class="btn btn-primary" href="{{ url_for('quiz.take', slug=attempt.topic_slug) }}">Try again</a>
-      <a class="btn btn-ghost" href="/leaderboard">Leaderboard</a>
+      <a class="btn btn-ghost" href="{{ url_for('results.leaderboard') }}">Leaderboard</a>
       <a class="btn btn-ghost" href="{{ url_for('quiz.topics') }}">All topics</a>
     </div>
   </div>
