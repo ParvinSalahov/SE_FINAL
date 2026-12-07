@@ -1,4 +1,5 @@
 from html import unescape
+import logging
 import os
 import sys
 
@@ -123,3 +124,23 @@ def test_another_player_cannot_view_result(player_client):
     response = client.get(f"/result/{attempt_id}")
 
     assert response.status_code == 404
+
+
+def test_quiz_submission_is_logged(player_client, caplog):
+    caplog.set_level(logging.INFO, logger=app.logger.name)
+    slug, questions, choices = _quiz_questions()
+
+    response = player_client.post(
+        f"/quiz/{slug}",
+        data={
+            f"q_{choice['question_id']}": str(choice["choice_id"])
+            for choice in choices
+        },
+    )
+
+    assert response.status_code == 302
+    assert any(
+        "quiz_submitted nickname=tester topic=" in record.message
+        and f"score={len(questions)}/{len(questions)}" in record.message
+        for record in caplog.records
+    )
