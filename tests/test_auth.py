@@ -22,10 +22,20 @@ def test_invalid_nicknames_are_rejected(client):
         assert response.headers["Location"].endswith("/")
 
 
-def test_same_nickname_reuses_player(client):
+def test_existing_nickname_is_rejected(client):
     client.post("/enter", data={"nickname": "Student"})
     client.post("/leave")
-    client.post("/enter", data={"nickname": "Student"})
+
+    response = client.post("/enter", data={"nickname": "Student"})
+
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/")
+
+    page = client.get("/")
+    assert b"This nickname has already been used" in page.data
+
+    with client.session_transaction() as session:
+        assert "player_id" not in session
 
     with app.app_context():
         from db import get_db
