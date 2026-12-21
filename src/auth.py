@@ -48,15 +48,23 @@ def enter():
         (nickname,),
     ).fetchone()
 
-    if player is None:
-        cursor = conn.execute(
-            "INSERT INTO player (nickname) VALUES (?)",
-            (nickname,),
+    if player is not None:
+        current_app.logger.warning(
+            "player_entry_rejected nickname=%r already_used",
+            nickname,
         )
-        conn.commit()
-        player_id = cursor.lastrowid
-    else:
-        player_id = player["id"]
+        flash(
+            "This nickname has already been used. Please choose another one.",
+            "error",
+        )
+        return redirect(url_for("home"))
+
+    cursor = conn.execute(
+        "INSERT INTO player (nickname) VALUES (?)",
+        (nickname,),
+    )
+    conn.commit()
+    player_id = cursor.lastrowid
 
     session["player_id"] = player_id
     current_app.logger.info("player_entered nickname=%s", nickname)
