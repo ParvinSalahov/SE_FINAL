@@ -24,6 +24,76 @@ To check the live site from the repository root:
 BASE_URL=https://quizzard-mep.onrender.com ./scripts/smoke_test.sh
 ```
 
+
+
+
+## Final Project Video Presentation
+
+Our final video presentation demonstrates the complete software
+engineering lifecycle of QuizHub, from the initial repository
+and local development to automated testing, CI/CD, production
+deployment, monitoring, failure detection, and rollback.
+
+- **Course:** UE606 Software Engineering
+- **Project:** QuizHub
+- **Video duration:** 12 minutes 40 seconds
+- **Video:** https://youtu.be/RXj5l7TRh6g
+
+### Video Chapters
+
+| Timestamp | Chapter | Presenter | Demonstrated content |
+|---|---|---|---|
+| 00:00 | Project Introduction | Parvin Salahov | Project objectives, team introduction and QuizHub features |
+| 00:30 | Repository Tour | Parvin Salahov | GitHub repository, project structure, source code and documentation |
+| 01:20 | Local Application and Docker | Parvin Salahov | Running the Flask application locally and building the Docker image |
+| 01:50 | Design Pattern | Parvin Salahov | Decorator Pattern using `login_required` for protected routes |
+| 02:10 | Application Demo | Eldar Mutallimov | Nickname entry, topic selection, quiz submission, scoring and answer review |
+| 02:40 | Automated Testing | Eldar Mutallimov | Pytest, application tests, quiz logic tests and successful test execution |
+| 03:40 | Git Workflow | Mahammad Javadzade | Code modification, feature branch, commit and push |
+| 04:40 | Pull Requests and CI/CD | Mahammad Javadzade | Pull request creation, teammate approval, merge and GitHub Actions |
+| 05:40 | Production Deployment | Eldar Mutallimov | Render deployment events, build process and deployment logs |
+| 06:10 | Monitoring | Parvin Salahov | UptimeRobot monitors for the application and health endpoint |
+| 06:40 | Runtime Failure Simulation | Parvin Salahov and Eldar Mutallimov | Controlled runtime failure, deployment and HTTP 503 response |
+| 08:40 | Failure Detection | Parvin Salahov | UptimeRobot Down status and comparison with the `/health` endpoint |
+| 09:10 | Rollback and Recovery | Eldar Mutallimov | Render logs, rollback to a previous working deployment and service restoration |
+| 10:30 | Recovery Confirmation | Parvin Salahov | UptimeRobot transition from Down to Up |
+| 11:00 | Smoke Testing | Eldar Mutallimov | Production smoke tests and verification of the recovered application |
+| 11:50 | Technical Summary | Team | Health and version endpoints, monitoring, deployment and rollback |
+| 12:20 | Conclusion | Team | Complete software lifecycle, lessons learned and known limitations |
+
+### Practical Work Coverage
+
+| Practical Work | Demonstrated concepts |
+|---|---|
+| PW1 | Git repository and team collaboration |
+| PW2 | Application implementation and project structure |
+| PW3 | Automated testing with pytest |
+| PW4 | Pull requests, code review, branch protection and continuous integration |
+| PW5 | Docker containerization |
+| PW6 | Continuous delivery and Docker image distribution |
+| PW7 | Production deployment and monitoring |
+| PW8 | Failure detection, rollback and service recovery |
+| Bonus | Decorator Design Pattern and modular architecture |
+
+### Failure and Recovery Demonstration
+
+The presentation includes a controlled production failure
+and recovery exercise.
+
+1. Prepare and merge a controlled runtime failure.
+2. Deploy the modified application to Render.
+3. Observe the HTTP 503 response on user-facing routes.
+4. Detect the outage using UptimeRobot.
+5. Compare application availability with the health endpoint.
+6. Roll back to a previously working deployment.
+7. Confirm that UptimeRobot reports the service as Up.
+8. Run smoke tests to verify successful recovery.
+
+This exercise demonstrates how monitoring and rollback
+can be used to detect production failures and restore
+application availability.
+
+
 ## Repository structure
 
 ```text
