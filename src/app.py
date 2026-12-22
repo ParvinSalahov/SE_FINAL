@@ -5,9 +5,8 @@ import sys
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE_DIR)
 
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
 from markupsafe import escape
-from flask import jsonify
 import db
 from auth import auth_bp, current_player
 from quiz import quiz_bp
@@ -30,6 +29,15 @@ db.init_app(app)
 app.register_blueprint(auth_bp)
 app.register_blueprint(quiz_bp)
 app.register_blueprint(results_bp)
+
+@app.before_request
+def rollback_drill():
+    if os.environ.get("QUIZHUB_ROLLBACK_DRILL") == "1":
+        if request.path not in ("/health", "/version"):
+            app.logger.error(
+                "Rollback drill: QuizHub service unavailable"
+            )
+            return "Service temporarily unavailable", 503
 
 def get_build_version():
     revision = (
