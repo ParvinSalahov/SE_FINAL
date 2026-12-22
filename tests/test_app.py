@@ -18,10 +18,14 @@ def test_index_route(client):
     assert response.status_code == 200
     assert b"QuizHub" in response.data
 
+
+def test_greet_route(client):
+    response = client.get("/greet/TestUser")
+    assert response.status_code == 200
+    assert b"Hello, TestUser!" in response.data
+
+
 def test_greet_escapes_html(client):
     response = client.get("/greet/%3Cscript%3E")
     assert response.status_code == 200
     assert b"<script>" not in response.data
-
-def test_ci_blocking_demo():
-    assert 1 == 2
